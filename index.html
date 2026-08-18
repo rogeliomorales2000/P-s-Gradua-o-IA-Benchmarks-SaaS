@@ -1,0 +1,2057 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+>
+
+<title>
+    AI SaaS — Análise Textual
+</title>
+
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+
+body {
+
+    margin: 0;
+
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    background:
+        #f5f7fa;
+
+    color:
+        #111827;
+
+}
+
+
+button,
+textarea {
+
+    font-family:
+        inherit;
+
+}
+
+
+.app {
+
+    min-height:
+        100vh;
+
+    display:
+        flex;
+
+}
+
+
+/* ======================================
+   SIDEBAR
+====================================== */
+
+.sidebar {
+
+    width:
+        300px;
+
+    background:
+        #ffffff;
+
+    border-right:
+        1px solid #e5e7eb;
+
+    padding:
+        25px;
+
+}
+
+
+.logo {
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    gap:
+        12px;
+
+    margin-bottom:
+        35px;
+
+}
+
+
+.logo-icon {
+
+    width:
+        42px;
+
+    height:
+        42px;
+
+    border-radius:
+        12px;
+
+    background:
+        #111827;
+
+    color:
+        #ffffff;
+
+    display:
+        flex;
+
+    justify-content:
+        center;
+
+    align-items:
+        center;
+
+    font-weight:
+        bold;
+
+}
+
+
+.logo-title {
+
+    font-size:
+        17px;
+
+    font-weight:
+        bold;
+
+}
+
+
+.logo-subtitle {
+
+    font-size:
+        10px;
+
+    color:
+        #9ca3af;
+
+    margin-top:
+        3px;
+
+}
+
+
+.section-title {
+
+    font-size:
+        10px;
+
+    font-weight:
+        bold;
+
+    color:
+        #6b7280;
+
+    margin-bottom:
+        12px;
+
+}
+
+
+/* ======================================
+   PLANOS
+====================================== */
+
+.plans {
+
+    display:
+        flex;
+
+    flex-direction:
+        column;
+
+    gap:
+        10px;
+
+}
+
+
+.plan {
+
+    width:
+        100%;
+
+    border:
+        1px solid #e5e7eb;
+
+    background:
+        #ffffff;
+
+    border-radius:
+        13px;
+
+    padding:
+        13px;
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    gap:
+        12px;
+
+    text-align:
+        left;
+
+    cursor:
+        pointer;
+
+    transition:
+        .2s;
+
+}
+
+
+.plan:hover {
+
+    border-color:
+        #9ca3af;
+
+    transform:
+        translateY(-1px);
+
+}
+
+
+.plan.active {
+
+    border:
+        2px solid #111827;
+
+    background:
+        #f9fafb;
+
+}
+
+
+.plan-icon {
+
+    width:
+        38px;
+
+    height:
+        38px;
+
+    border-radius:
+        10px;
+
+    background:
+        #111827;
+
+    color:
+        white;
+
+    display:
+        flex;
+
+    justify-content:
+        center;
+
+    align-items:
+        center;
+
+    font-size:
+        10px;
+
+    font-weight:
+        bold;
+
+    flex-shrink:
+        0;
+
+}
+
+
+.plan-info {
+
+    flex:
+        1;
+
+}
+
+
+.plan-name {
+
+    font-size:
+        12px;
+
+    font-weight:
+        bold;
+
+}
+
+
+.plan-description {
+
+    font-size:
+        9px;
+
+    color:
+        #9ca3af;
+
+    margin-top:
+        4px;
+
+}
+
+
+.plan-check {
+
+    opacity:
+        0;
+
+    font-size:
+        14px;
+
+}
+
+
+.plan.active
+.plan-check {
+
+    opacity:
+        1;
+
+}
+
+
+/* ======================================
+   MODELO ATUAL
+====================================== */
+
+.current-model {
+
+    margin-top:
+        25px;
+
+    padding:
+        15px;
+
+    border-radius:
+        12px;
+
+    background:
+        #f8fafc;
+
+    border:
+        1px solid #e5e7eb;
+
+}
+
+
+.current-model-label {
+
+    font-size:
+        9px;
+
+    color:
+        #9ca3af;
+
+}
+
+
+.current-model-name {
+
+    margin-top:
+        5px;
+
+    font-size:
+        12px;
+
+    font-weight:
+        bold;
+
+}
+
+
+/* ======================================
+   MAIN
+====================================== */
+
+.main {
+
+    flex:
+        1;
+
+    min-width:
+        0;
+
+}
+
+
+.header {
+
+    height:
+        80px;
+
+    background:
+        #ffffff;
+
+    border-bottom:
+        1px solid #e5e7eb;
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        space-between;
+
+    padding:
+        0 35px;
+
+}
+
+
+.header-title {
+
+    font-size:
+        20px;
+
+    font-weight:
+        bold;
+
+}
+
+
+.header-subtitle {
+
+    font-size:
+        11px;
+
+    color:
+        #9ca3af;
+
+    margin-top:
+        4px;
+
+}
+
+
+.status {
+
+    font-size:
+        10px;
+
+    color:
+        #16a34a;
+
+}
+
+
+/* ======================================
+   CHAT
+====================================== */
+
+.chat {
+
+    max-width:
+        900px;
+
+    margin:
+        0 auto;
+
+    padding:
+        50px 20px 200px;
+
+}
+
+
+.welcome {
+
+    text-align:
+        center;
+
+    margin-top:
+        80px;
+
+}
+
+
+.welcome-icon {
+
+    width:
+        60px;
+
+    height:
+        60px;
+
+    margin:
+        auto;
+
+    border-radius:
+        17px;
+
+    background:
+        #111827;
+
+    color:
+        white;
+
+    display:
+        flex;
+
+    justify-content:
+        center;
+
+    align-items:
+        center;
+
+    font-size:
+        25px;
+
+}
+
+
+.welcome h2 {
+
+    margin:
+        20px 0 10px;
+
+    font-size:
+        30px;
+
+}
+
+
+.welcome p {
+
+    color:
+        #6b7280;
+
+    line-height:
+        1.6;
+
+}
+
+
+/* ======================================
+   RESULTADO
+====================================== */
+
+.result {
+
+    background:
+        white;
+
+    border:
+        1px solid #e5e7eb;
+
+    border-radius:
+        18px;
+
+    padding:
+        25px;
+
+    margin-bottom:
+        30px;
+
+}
+
+
+.result-top {
+
+    display:
+        flex;
+
+    justify-content:
+        space-between;
+
+    align-items:
+        flex-start;
+
+    border-bottom:
+        1px solid #e5e7eb;
+
+    padding-bottom:
+        18px;
+
+}
+
+
+.result-label {
+
+    color:
+        #16a34a;
+
+    font-size:
+        9px;
+
+    font-weight:
+        bold;
+
+    letter-spacing:
+        1px;
+
+}
+
+
+.result-title {
+
+    margin-top:
+        5px;
+
+    font-size:
+        21px;
+
+}
+
+
+.model-badge {
+
+    text-align:
+        right;
+
+}
+
+
+.model-badge small {
+
+    display:
+        block;
+
+    font-size:
+        9px;
+
+    color:
+        #9ca3af;
+
+}
+
+
+.model-badge strong {
+
+    display:
+        block;
+
+    font-size:
+        11px;
+
+    margin-top:
+        4px;
+
+}
+
+
+/* ======================================
+   MÉTRICAS
+====================================== */
+
+.metrics {
+
+    display:
+        grid;
+
+    grid-template-columns:
+        repeat(4, 1fr);
+
+    gap:
+        10px;
+
+    margin:
+        20px 0;
+
+}
+
+
+.metric {
+
+    background:
+        #f8fafc;
+
+    border-radius:
+        10px;
+
+    padding:
+        13px;
+
+}
+
+
+.metric-label {
+
+    font-size:
+        9px;
+
+    color:
+        #9ca3af;
+
+}
+
+
+.metric-value {
+
+    margin-top:
+        5px;
+
+    font-size:
+        12px;
+
+    font-weight:
+        bold;
+
+}
+
+
+/* ======================================
+   BLOCOS
+====================================== */
+
+.block {
+
+    border-top:
+        1px solid #e5e7eb;
+
+    padding:
+        18px 0;
+
+}
+
+
+.block h3 {
+
+    font-size:
+        12px;
+
+    margin:
+        0 0 8px;
+
+}
+
+
+.block p {
+
+    color:
+        #4b5563;
+
+    font-size:
+        13px;
+
+    line-height:
+        1.6;
+
+}
+
+
+.tags {
+
+    display:
+        flex;
+
+    flex-wrap:
+        wrap;
+
+    gap:
+        6px;
+
+}
+
+
+.tag {
+
+    background:
+        #f1f5f9;
+
+    border-radius:
+        20px;
+
+    padding:
+        6px 10px;
+
+    font-size:
+        9px;
+
+    color:
+        #475569;
+
+}
+
+
+/* ======================================
+   INPUT
+====================================== */
+
+.input-container {
+
+    position:
+        fixed;
+
+    left:
+        300px;
+
+    right:
+        0;
+
+    bottom:
+        0;
+
+    padding:
+        25px 20px;
+
+    background:
+        linear-gradient(
+            transparent,
+            #f5f7fa 25%
+        );
+
+}
+
+
+.input-box {
+
+    max-width:
+        900px;
+
+    margin:
+        auto;
+
+    background:
+        #ffffff;
+
+    border:
+        1px solid #d1d5db;
+
+    border-radius:
+        17px;
+
+    padding:
+        12px;
+
+    box-shadow:
+        0 10px 35px rgba(
+            0,
+            0,
+            0,
+            .05
+        );
+
+}
+
+
+textarea {
+
+    width:
+        100%;
+
+    min-height:
+        60px;
+
+    max-height:
+        180px;
+
+    resize:
+        none;
+
+    border:
+        0;
+
+    outline:
+        none;
+
+    font-size:
+        14px;
+
+    line-height:
+        1.5;
+
+}
+
+
+.input-footer {
+
+    display:
+        flex;
+
+    justify-content:
+        space-between;
+
+    align-items:
+        center;
+
+}
+
+
+.counter {
+
+    font-size:
+        9px;
+
+    color:
+        #9ca3af;
+
+}
+
+
+.send {
+
+    width:
+        38px;
+
+    height:
+        38px;
+
+    border:
+        0;
+
+    border-radius:
+        11px;
+
+    background:
+        #111827;
+
+    color:
+        white;
+
+    cursor:
+        pointer;
+
+}
+
+
+.send:disabled {
+
+    opacity:
+        .5;
+
+}
+
+
+.hint {
+
+    text-align:
+        center;
+
+    font-size:
+        9px;
+
+    color:
+        #9ca3af;
+
+    margin-top:
+        8px;
+
+}
+
+
+/* ======================================
+   LOADING
+====================================== */
+
+.loading {
+
+    display:
+        flex;
+
+    justify-content:
+        center;
+
+    align-items:
+        center;
+
+    gap:
+        8px;
+
+    font-size:
+        11px;
+
+    color:
+        #6b7280;
+
+    padding:
+        30px;
+
+}
+
+
+.spinner {
+
+    width:
+        16px;
+
+    height:
+        16px;
+
+    border:
+        2px solid #e5e7eb;
+
+    border-top:
+        2px solid #111827;
+
+    border-radius:
+        50%;
+
+    animation:
+        spin .8s linear infinite;
+
+}
+
+
+@keyframes spin {
+
+    to {
+
+        transform:
+            rotate(360deg);
+
+    }
+
+}
+
+
+.hidden {
+
+    display:
+        none !important;
+
+}
+
+
+/* ======================================
+   RESPONSIVO
+====================================== */
+
+@media (
+    max-width: 800px
+) {
+
+    .sidebar {
+
+        width:
+            220px;
+
+        padding:
+            15px;
+
+    }
+
+
+    .input-container {
+
+        left:
+            220px;
+
+    }
+
+
+    .metrics {
+
+        grid-template-columns:
+            repeat(2, 1fr);
+
+    }
+
+}
+
+
+@media (
+    max-width: 600px
+) {
+
+    .app {
+
+        display:
+            block;
+
+    }
+
+
+    .sidebar {
+
+        width:
+            100%;
+
+        border-right:
+            0;
+
+        border-bottom:
+            1px solid #e5e7eb;
+
+    }
+
+
+    .plans {
+
+        display:
+            grid;
+
+        grid-template-columns:
+            repeat(3, 1fr);
+
+    }
+
+
+    .plan {
+
+        flex-direction:
+            column;
+
+        align-items:
+            flex-start;
+
+    }
+
+
+    .input-container {
+
+        left:
+            0;
+
+    }
+
+
+    .metrics {
+
+        grid-template-columns:
+            1fr 1fr;
+
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="app">
+
+
+<!-- ==========================================
+     SIDEBAR
+=========================================== -->
+
+<aside class="sidebar">
+
+
+    <div class="logo">
+
+        <div class="logo-icon">
+            AI
+        </div>
+
+        <div>
+
+            <div class="logo-title">
+                AI SaaS
+            </div>
+
+            <div class="logo-subtitle">
+                Text Intelligence
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="section-title">
+        ESCOLHA O MODELO
+    </div>
+
+
+    <div class="plans">
+
+
+        <!-- OPEN SOURCE -->
+
+        <button
+            class="plan"
+            data-plan="open_source"
+        >
+
+            <div class="plan-icon">
+                OS
+            </div>
+
+            <div class="plan-info">
+
+                <div class="plan-name">
+                    Open Source
+                </div>
+
+                <div class="plan-description">
+                    Econômico
+                </div>
+
+            </div>
+
+            <div class="plan-check">
+                ✓
+            </div>
+
+        </button>
+
+
+        <!-- GEMINI -->
+
+        <button
+            class="plan active"
+            data-plan="intermediate"
+        >
+
+            <div class="plan-icon">
+                GM
+            </div>
+
+            <div class="plan-info">
+
+                <div class="plan-name">
+                    Gemini
+                </div>
+
+                <div class="plan-description">
+                    Intermediário
+                </div>
+
+            </div>
+
+            <div class="plan-check">
+                ✓
+            </div>
+
+        </button>
+
+
+        <!-- FRONTIER -->
+
+        <button
+            class="plan"
+            data-plan="frontier"
+        >
+
+            <div class="plan-icon">
+                AI
+            </div>
+
+            <div class="plan-info">
+
+                <div class="plan-name">
+                    Frontier
+                </div>
+
+                <div class="plan-description">
+                    Premium
+                </div>
+
+            </div>
+
+            <div class="plan-check">
+                ✓
+            </div>
+
+        </button>
+
+
+    </div>
+
+
+    <div class="current-model">
+
+        <div class="current-model-label">
+            MODELO SELECIONADO
+        </div>
+
+        <div
+            id="currentModel"
+            class="current-model-name"
+        >
+            Gemini Intermediário
+        </div>
+
+    </div>
+
+
+</aside>
+
+
+<!-- ==========================================
+     MAIN
+=========================================== -->
+
+<main class="main">
+
+
+<header class="header">
+
+    <div>
+
+        <div class="header-title">
+            Análise Textual
+        </div>
+
+        <div class="header-subtitle">
+            Analise documentos, feedbacks e textos empresariais.
+        </div>
+
+    </div>
+
+
+    <div class="status">
+        ● API ONLINE
+    </div>
+
+</header>
+
+
+<section class="chat">
+
+
+    <!-- WELCOME -->
+
+    <div
+        id="welcome"
+        class="welcome"
+    >
+
+        <div class="welcome-icon">
+            ✨
+        </div>
+
+        <h2>
+            Análise inteligente
+        </h2>
+
+        <p>
+
+            Escolha o modelo no painel
+            lateral e envie o texto
+            para análise.
+
+        </p>
+
+    </div>
+
+
+    <!-- LOADING -->
+
+    <div
+        id="loading"
+        class="loading hidden"
+    >
+
+        <div class="spinner"></div>
+
+        Analisando texto...
+
+    </div>
+
+
+    <!-- RESULTADO -->
+
+    <div
+        id="result"
+        class="result hidden"
+    >
+
+
+        <div class="result-top">
+
+
+            <div>
+
+                <div class="result-label">
+                    ANÁLISE CONCLUÍDA
+                </div>
+
+                <div class="result-title">
+                    Resultado
+                </div>
+
+            </div>
+
+
+            <div class="model-badge">
+
+                <small>
+                    Modelo utilizado
+                </small>
+
+                <strong
+                    id="modelName"
+                >
+                    -
+                </strong>
+
+            </div>
+
+
+        </div>
+
+
+        <div class="metrics">
+
+
+            <div class="metric">
+
+                <div class="metric-label">
+                    Sentimento
+                </div>
+
+                <div
+                    id="sentiment"
+                    class="metric-value"
+                >
+                    -
+                </div>
+
+            </div>
+
+
+            <div class="metric">
+
+                <div class="metric-label">
+                    Urgência
+                </div>
+
+                <div
+                    id="urgency"
+                    class="metric-value"
+                >
+                    -
+                </div>
+
+            </div>
+
+
+            <div class="metric">
+
+                <div class="metric-label">
+                    Confiança
+                </div>
+
+                <div
+                    id="confidence"
+                    class="metric-value"
+                >
+                    -
+                </div>
+
+            </div>
+
+
+            <div class="metric">
+
+                <div class="metric-label">
+                    Latência
+                </div>
+
+                <div
+                    id="latency"
+                    class="metric-value"
+                >
+                    -
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+        <div class="block">
+
+            <h3>
+                Resumo
+            </h3>
+
+            <p id="summary">
+                -
+            </p>
+
+        </div>
+
+
+        <div class="block">
+
+            <h3>
+                Tópicos
+            </h3>
+
+            <div
+                id="topics"
+                class="tags"
+            ></div>
+
+        </div>
+
+
+        <div class="block">
+
+            <h3>
+                Intenção
+            </h3>
+
+            <div
+                id="intent"
+                class="tags"
+            ></div>
+
+        </div>
+
+
+    </div>
+
+
+</section>
+
+
+<!-- ==========================================
+     INPUT
+=========================================== -->
+
+<div class="input-container">
+
+
+    <div class="input-box">
+
+
+        <textarea
+            id="text"
+            maxlength="30000"
+            placeholder="Digite ou cole o texto que deseja analisar..."
+        ></textarea>
+
+
+        <div class="input-footer">
+
+            <span
+                id="counter"
+                class="counter"
+            >
+                0 / 30.000
+            </span>
+
+
+            <button
+                id="send"
+                class="send"
+            >
+                ➤
+            </button>
+
+        </div>
+
+
+    </div>
+
+
+    <div class="hint">
+
+        Enter para analisar · Shift + Enter para nova linha
+
+    </div>
+
+
+</div>
+
+
+</main>
+
+
+</div>
+
+
+<script>
+
+
+// =====================================================
+// ELEMENTOS
+// =====================================================
+
+const text =
+    document.getElementById(
+        "text"
+    );
+
+
+const send =
+    document.getElementById(
+        "send"
+    );
+
+
+const result =
+    document.getElementById(
+        "result"
+    );
+
+
+const welcome =
+    document.getElementById(
+        "welcome"
+    );
+
+
+const loading =
+    document.getElementById(
+        "loading"
+    );
+
+
+const counter =
+    document.getElementById(
+        "counter"
+    );
+
+
+const currentModel =
+    document.getElementById(
+        "currentModel"
+    );
+
+
+// =====================================================
+// ESTADO
+// =====================================================
+
+let selectedPlan =
+    "intermediate";
+
+
+// =====================================================
+// NOMES
+// =====================================================
+
+const planNames = {
+
+    open_source:
+        "Open Source — Mistral",
+
+    intermediate:
+        "Gemini — Intermediário",
+
+    frontier:
+        "Frontier — OpenAI"
+
+};
+
+
+// =====================================================
+// SELECIONAR PLANO
+// =====================================================
+
+document
+    .querySelectorAll(
+        ".plan"
+    )
+    .forEach(
+        button => {
+
+            button.addEventListener(
+                "click",
+                () => {
+
+                    selectedPlan =
+                        button.dataset.plan;
+
+
+                    document
+                        .querySelectorAll(
+                            ".plan"
+                        )
+                        .forEach(
+                            item => {
+
+                                item.classList.remove(
+                                    "active"
+                                );
+
+                            }
+                        );
+
+
+                    button.classList.add(
+                        "active"
+                    );
+
+
+                    currentModel.textContent =
+                        planNames[
+                            selectedPlan
+                        ];
+
+                }
+            );
+
+        }
+    );
+
+
+// =====================================================
+// CONTADOR
+// =====================================================
+
+text.addEventListener(
+    "input",
+    () => {
+
+        counter.textContent =
+            `${text.value.length.toLocaleString("pt-BR")} / 30.000`;
+
+
+        text.style.height =
+            "auto";
+
+
+        text.style.height =
+            Math.min(
+                text.scrollHeight,
+                180
+            ) + "px";
+
+    }
+);
+
+
+// =====================================================
+// ANALISAR
+// =====================================================
+
+async function analyze() {
+
+    const value =
+        text.value.trim();
+
+
+    if (!value) {
+
+        text.focus();
+
+        return;
+
+    }
+
+
+    send.disabled =
+        true;
+
+
+    loading.classList.remove(
+        "hidden"
+    );
+
+
+    result.classList.add(
+        "hidden"
+    );
+
+
+    try {
+
+        /*
+         * É AQUI que o frontend
+         * envia o plano selecionado.
+         */
+
+        const response =
+            await fetch(
+                "/api/analyze",
+                {
+
+                    method:
+                        "POST",
+
+                    headers: {
+
+                        "Content-Type":
+                            "application/json"
+
+                    },
+
+                    body:
+                        JSON.stringify({
+
+                            text:
+                                value,
+
+                            plan:
+                                selectedPlan
+
+                        })
+
+                }
+            );
+
+
+        const data =
+            await response.json();
+
+
+        if (!response.ok) {
+
+            throw new Error(
+                data.error ||
+                "Erro ao analisar."
+            );
+
+        }
+
+
+        showResult(
+            data
+        );
+
+
+    } catch (error) {
+
+        alert(
+            error.message
+        );
+
+        console.error(
+            error
+        );
+
+    } finally {
+
+        send.disabled =
+            false;
+
+
+        loading.classList.add(
+            "hidden"
+        );
+
+    }
+
+}
+
+
+// =====================================================
+// MOSTRAR RESULTADO
+// =====================================================
+
+function showResult(
+    data
+) {
+
+    welcome.classList.add(
+        "hidden"
+    );
+
+
+    result.classList.remove(
+        "hidden"
+    );
+
+
+    document.getElementById(
+        "modelName"
+    ).textContent =
+        data.model?.name ||
+        "-";
+
+
+    const analysis =
+        data.analysis ||
+        {};
+
+
+    document.getElementById(
+        "sentiment"
+    ).textContent =
+        analysis.sentiment ||
+        "-";
+
+
+    document.getElementById(
+        "urgency"
+    ).textContent =
+        analysis.urgency ||
+        "-";
+
+
+    document.getElementById(
+        "confidence"
+    ).textContent =
+
+        typeof analysis.confidence ===
+        "number"
+
+            ? `${Math.round(
+                analysis.confidence * 100
+            )}%`
+
+            : "-";
+
+
+    document.getElementById(
+        "latency"
+    ).textContent =
+        data.performance?.latency
+            ? `${data.performance.latency} ms`
+            : "-";
+
+
+    document.getElementById(
+        "summary"
+    ).textContent =
+        analysis.summary ||
+        "-";
+
+
+    renderTags(
+        "topics",
+        analysis.topics
+    );
+
+
+    renderTags(
+        "intent",
+        analysis.intent
+    );
+
+
+    result.scrollIntoView({
+        behavior: "smooth"
+    });
+
+}
+
+
+// =====================================================
+// TAGS
+// =====================================================
+
+function renderTags(
+    elementId,
+    values
+) {
+
+    const container =
+        document.getElementById(
+            elementId
+        );
+
+
+    container.innerHTML =
+        "";
+
+
+    if (
+        !Array.isArray(values) ||
+        values.length === 0
+    ) {
+
+        const tag =
+            document.createElement(
+                "span"
+            );
+
+
+        tag.className =
+            "tag";
+
+
+        tag.textContent =
+            "Nenhum";
+
+
+        container.appendChild(
+            tag
+        );
+
+
+        return;
+
+    }
+
+
+    values.forEach(
+        value => {
+
+            const tag =
+                document.createElement(
+                    "span"
+                );
+
+
+            tag.className =
+                "tag";
+
+
+            tag.textContent =
+                value;
+
+
+            container.appendChild(
+                tag
+            );
+
+        }
+    );
+
+}
+
+
+// =====================================================
+// ENTER
+// =====================================================
+
+text.addEventListener(
+    "keydown",
+    event => {
+
+        if (
+            event.key ===
+            "Enter" &&
+            !event.shiftKey
+        ) {
+
+            event.preventDefault();
+
+            analyze();
+
+        }
+
+    }
+);
+
+
+// =====================================================
+// BOTÃO
+// =====================================================
+
+send.addEventListener(
+    "click",
+    analyze
+);
+
+</script>
+
+
+</body>
+
+</html>
